@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skye — Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-default">
+
+
+  <div class="bg-layer">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Search Bar -->
+  <header class="top-bar">
+    <div class="brand">☁ Skye</div>
+    <div class="search-wrap">
+      <input type="text" id="locationInput" placeholder="Enter city name…" autocomplete="off" />
+      <button id="searchBtn">Search</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app">
+    <div class="placeholder" id="placeholder">
+      <div class="placeholder-icon">🌍</div>
+      <p>Search for a city to see its weather forecast.</p>
+    </div>
+
+    <div class="weather-content hidden" id="weatherContent">
+
+      <!-- Hero Today -->
+      <section class="hero-card" id="heroCard">
+        <div class="hero-left">
+          <div class="hero-location" id="heroLocation">—</div>
+          <div class="hero-date" id="heroDate">—</div>
+          <div class="hero-condition" id="heroCondition">—</div>
+          <div class="hero-temp" id="heroTemp">—</div>
+          <div class="hero-feels">Feels like <span id="heroFeels">—</span></div>
+        </div>
+        <div class="hero-right">
+          <img id="heroIcon" src="" alt="weather icon" />
+          <div class="hero-stats">
+            <div class="stat"><span class="stat-label">Humidity</span><span class="stat-val" id="heroHumidity">—</span></div>
+            <div class="stat"><span class="stat-label">Wind</span><span class="stat-val" id="heroWind">—</span></div>
+            <div class="stat"><span class="stat-label">UV Index</span><span class="stat-val" id="heroUV">—</span></div>
+            <div class="stat"><span class="stat-label">Visibility</span><span class="stat-val" id="heroVis">—</span></div>
+            <div class="stat"><span class="stat-label">Pressure</span><span class="stat-val" id="heroPressure">—</span></div>
+            <div class="stat"><span class="stat-label">AQI</span><span class="stat-val" id="heroAQI">—</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Temperature Chart Bar -->
+      <section class="chart-section">
+        <h2 class="section-title">15-Day Temperature Overview</h2>
+        <div class="chart-wrap" id="tempChart"></div>
+      </section>
+
+      <!-- Past 7 Days -->
+      <section class="cards-section">
+        <h2 class="section-title">Past 7 Days</h2>
+        <div class="day-cards" id="pastDays"></div>
+      </section>
+
+      <!-- Next 7 Days -->
+      <section class="cards-section">
+        <h2 class="section-title">Next 7 Days</h2>
+        <div class="day-cards" id="futureDays"></div>
+      </section>
+
+    </div>
+
+    <!-- Loader -->
+    <div class="loader hidden" id="loader">
+      <div class="spinner"></div>
+      <p>Fetching weather data…</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-box hidden" id="errorBox">
+      <span>⚠</span> <span id="errorMsg">Something went wrong.</span>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
